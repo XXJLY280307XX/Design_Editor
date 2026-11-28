@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Editor: sublimation print prep</title>
+  <link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+  <section id="auth" hidden>
+    <form id="auth-form" class="card auth-card">
+      <h1>Design Editor</h1>
+      <p class="mute">Get artwork ready for the sublimation press.</p>
+      <input class="field" id="auth-email" type="email" placeholder="Email" autocomplete="email" required>
+      <input class="field" id="auth-pass" type="password" placeholder="Password (8+ characters)" autocomplete="current-password" minlength="8" required>
+      <p id="auth-error" class="error" role="alert"></p>
+      <button class="btn primary" id="auth-submit">Sign in</button>
+      <button class="link" id="auth-toggle" type="button">New here? Create an account</button>
+    </form>
+  </section>
+
+  <div id="app" hidden>
+    <header class="topbar">
+      <h1>Design Editor</h1>
+      <div class="topbar-right">
+        <span aria-live="polite"><b id="credits">0</b> credits</span>
+        <span class="mute hide-sm" id="email"></span>
+        <button class="btn ghost" id="signout">Sign out</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <nav class="rail" aria-label="Workflow">
+        <button data-step="1">1. Upload</button>
+        <button data-step="2">2. Choose unit</button>
+        <button data-step="3">3. Review</button>
+        <button data-step="4">4. Export</button>
+        <div class="rail-key">
+          <button class="btn ghost" id="make-key">New plugin API key</button>
+          <p id="key-out" class="keybox" hidden></p>
+        </div>
+      </nav>
+
+      <main class="stage">
+        <div class="toolbar">
+          <button class="btn ghost" id="undo" disabled>Undo</button>
+          <button class="btn ghost" id="redo" disabled>Redo</button>
+          <button class="btn ghost" id="eraser" disabled aria-pressed="false">Eraser brush</button>
+          <p id="msg" class="error" role="alert"></p>
+        </div>
+        <div class="canvas-wrap checker">
+          <label id="dropzone" class="dropzone">
+            <input id="file-main" type="file" accept="image/jpeg,image/png,image/webp" class="sr-only">
+            <span class="btn primary">Upload mockup or graphic</span>
+            <span class="mute small">JPG, PNG or WEBP, up to 30 MB</span>
+          </label>
+          <canvas id="canvas" hidden></canvas>
+        </div>
+        <section id="export" class="card" hidden>
+          <h2>Export</h2>
+          <div id="export-links" class="row"></div>
+        </section>
+      </main>
+
+      <aside class="panel" id="panel" aria-live="polite"></aside>
+    </div>
+  </div>
+  <script type="module" src="assets/app.js"></script>
+</body>
+</html>
